@@ -1,2 +1,19 @@
 node_modules
 npm-debug.log
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform.lock.hcl
+
+# Sensitive files
+*.pem
+*.key
+
+# Jenkins
+*.log
+
+# Environment files
+.env
