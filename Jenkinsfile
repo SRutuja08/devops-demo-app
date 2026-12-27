@@ -28,7 +28,7 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                sh 'kubectl set image deployment/devops-demo-app devops-demo-app=$IMAGE_NAME:$BUILD_NUMBER'
+                sh "kubectl set image deployment/devops-demo-app devops-demo-app=$IMAGE_NAME"
             }
         }
     }
