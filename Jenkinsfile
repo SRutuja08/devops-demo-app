@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
-        IMAGE_NAME = "srutuja08/devops-demo-app"
+        IMAGE_NAME = "srutuja08/devops-demo-app:${BUILD_NUMBER}"
     }
 
     stages {
@@ -15,14 +15,14 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t devops-demo-app:v1 .'
+                sh "docker build -t $IMAGE_NAME ."
             }
         }
 
          stage('Push to Docker Hub') {
             steps {
                 sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
-                sh 'docker push $IMAGE_NAME:$BUILD_NUMBER'
+                sh 'docker push $IMAGE_NAME'
             }
         }
 
